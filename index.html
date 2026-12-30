@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="canonical-url" content="https://liukaiyi12.github.io/leige-jazz-show/">
+<meta name="official-repo" content="https://github.com/liukaiyi12/leige-jazz-show">
+<meta name="mod-id" content="leige_jazz_local, leige_jazz_share">
+<meta name="description" content="爵士雷哥 6666 专线官方舞台 · 深空当铺同款深空场景，自动看雷哥跳 12 动作爵士舞、听中英原版配乐。本页为 MOD 官方防伪验证与分享页面。">
+<title>爵士雷哥 LIVE · 6666 官方防伪舞台</title>
+<!--
+  ============================================================
+  爵士雷哥·6666专线 官方防伪舞台页
+  官方仓库：https://github.com/liukaiyi12/leige-jazz-show
+  官方站点：https://liukaiyi12.github.io/leige-jazz-show/
+  配套 MOD ID：leige_jazz_local（本地版） / leige_jazz_share（分享版）
+  ============================================================
+-->
+<style>
+  :root {
+    --pink: #ff4fa3;
+    --purple: #a855f7;
+    --cyan: #3ef3d6;
+    --gold: #ffc857;
+    --bg-deep: #090514;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg-deep);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #f3eefc;
+    user-select: none;
+  }
+  #stars {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    background: radial-gradient(ellipse at 25% 20%, rgba(123, 31, 162, 0.28), transparent 55%),
+                radial-gradient(ellipse at 80% 80%, rgba(34, 197, 235, 0.18), transparent 55%),
+                radial-gradient(ellipse at 50% 50%, #180d2e 0%, #090514 80%);
+    z-index: 0;
+  }
+  .layout {
+    position: relative; z-index: 2;
+    height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 10px 14px 12px;
+  }
+  /* Top bar */
+  .topbar {
+    width: 100%; max-width: 1280px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap;
+  }
+  .seal-trigger {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(22, 14, 40, 0.85);
+    border: 1px solid rgba(255, 200, 87, 0.55);
+    border-radius: 999px; padding: 6px 14px 6px 7px;
+    cursor: pointer; transition: all .2s;
+    box-shadow: 0 0 18px rgba(255, 200, 87, 0.18);
+    backdrop-filter: blur(6px);
+  }
+  .seal-trigger:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .seal-coin {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: conic-gradient(from 0deg, #ffd76a, #ff5ca8, #8b5cf6, #3ef3d6, #ffd76a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900; color: #1b0b2e;
+    box-shadow: 0 0 10px rgba(255, 215, 106, .6);
+    animation: spin 7s linear infinite;
+  }
+  .seal-coin span { animation: spin 7s linear infinite reverse; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .seal-text { font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: .5px; line-height: 1.25; }
+  .seal-text small { display: block; font-size: 10px; font-weight: 400; color: #cbb8ff; }
+
+  .from-pill {
+    font-size: 13px; color: #f0e6ff;
+    background: rgba(40, 20, 70, .78); border: 1px solid rgba(168, 85, 247, .5);
+    padding: 7px 14px; border-radius: 999px;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 0 16px rgba(168, 85, 247, .25);
+  }
+  .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #ff3b6b; box-shadow: 0 0 8px #ff3b6b; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: .35; } }
+
+  /* Stage frame */
+  .stage-wrap {
+    position: relative;
+    width: min(97vw, 1300px, calc((100vh - 190px) * 1.777));
+    aspect-ratio: 1672 / 941;
+    border-radius: 16px;
+    padding: 3px;
+    background: linear-gradient(135deg, rgba(255,79,163,.75), rgba(168,85,247,.5), rgba(62,243,214,.75));
+    box-shadow: 0 0 45px rgba(168, 85, 247, .35), 0 18px 50px rgba(0,0,0,.65);
+    overflow: hidden;
+  }
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 13px; overflow: hidden;
+    background: url('pm_shop.jpg') center/cover no-repeat;
+    isolation: isolate;
+  }
+  .stage::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 10;
+    background: radial-gradient(ellipse at 48% 45%, transparent 42%, rgba(10, 4, 24, .52) 100%);
+    box-shadow: inset 0 0 60px rgba(10,4,24,.5);
+  }
+  .spotlights { position: absolute; inset: 0; pointer-events: none; z-index: 3; mix-blend-mode: screen; overflow: hidden; }
+  .beam {
+    position: absolute; top: -25%; width: 38%; height: 150%; left: 30%;
+    clip-path: polygon(46% 0%, 54% 0%, 100% 100%, 0% 100%);
+    opacity: .22; filter: blur(10px); transform-origin: 50% 0%;
+  }
+  .beam.b1 { background: linear-gradient(to bottom, #ff4fa3, transparent 85%); animation: sway1 4.2s ease-in-out infinite alternate; }
+  .beam.b2 { background: linear-gradient(to bottom, #3ef3d6, transparent 85%); animation: sway2 3.7s ease-in-out infinite alternate; }
+  .beam.b3 { background: linear-gradient(to bottom, #ffc857, transparent 85%); animation: sway1 5.1s ease-in-out infinite alternate-reverse; }
+  @keyframes sway1 { from { transform: rotate(-22deg); } to { transform: rotate(20deg); } }
+  @keyframes sway2 { from { transform: rotate(24deg); } to { transform: rotate(-20deg); } }
+
+  /* Neon 6666 sign */
+  .neon-6666 {
+    position: absolute; left: 6%; top: 8%; z-index: 4;
+    font-family: "Consolas", monospace; font-weight: 900;
+    font-size: clamp(16px, 2.6vw, 34px); letter-spacing: 4px;
+    color: #ffe3f2; text-shadow: 0 0 6px #ff4fa3, 0 0 16px #ff4fa3, 0 0 32px #d946ef;
+    border: 2px solid rgba(255, 79, 163, .8); border-radius: 10px;
+    padding: 3px 12px; transform: rotate(-4deg);
+    box-shadow: 0 0 18px rgba(255,79,163,.45), inset 0 0 12px rgba(255,79,163,.35);
+    background: rgba(30, 8, 36, .55);
+  }
+  .neon-6666 small { display: block; font-size: 9px; letter-spacing: 2px; text-align: center; color: #9ff7ea; text-shadow: 0 0 6px #3ef3d6; }
+
+  /* Right blackboard live screen */
+  .board-screen {
+    position: absolute; left: 74.4%; top: 10.8%; width: 21.2%; height: 61%;
+    z-index: 4; border-radius: 10px;
+    background: radial-gradient(circle at 50% 40%, rgba(64, 22, 88, .5), rgba(14, 8, 24, .88));
+    border: 1px solid rgba(168, 85, 247, .35);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 6% 5%;
+    overflow: hidden;
+  }
+  .board-title {
+    font-size: clamp(10px, 1.35vw, 20px); font-weight: 900; letter-spacing: 1.5px; text-align: center;
+    color: var(--cyan); text-shadow: 0 0 10px rgba(62, 243, 214, .85);
+  }
+  .board-sub {
+    font-size: clamp(9px, 1vw, 15px); color: #ffb7dc; margin-top: 2px; text-align: center;
+    text-shadow: 0 0 8px rgba(255, 79, 163, .6);
+  }
+  #viz { width: 100%; height: 44%; display: block; }
+
+  /* Dancer */
+  .dancer-glow {
+    position: absolute; left: 48.2%; bottom: 38.2%; width: 26%; height: 4.5%;
+    transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(255, 200, 87, .65), rgba(255, 79, 163, .22) 50%, transparent 75%);
+    filter: blur(3px); z-index: 4; pointer-events: none;
+  }
+  #dancer {
+    position: absolute; left: 48.2%; bottom: 39.2%; height: 52%;
+    transform: translateX(-50%);
+    z-index: 5;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 10px rgba(255, 79, 163, .45)) drop-shadow(0 6px 8px rgba(0,0,0,.6));
+    pointer-events: none;
+  }
+
+  /* Unlock sound overlay */
+  #unlockOverlay {
+    position: absolute; inset: 0; z-index: 20;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 17%;
+    background: linear-gradient(to bottom, transparent 45%, rgba(10, 4, 24, 0.28));
+    cursor: pointer;
+  }
+  .unlock-btn {
+    background: linear-gradient(135deg, rgba(255,79,163,.94), rgba(139,92,246,.94));
+    border: 2px solid rgba(255, 215, 106, .9);
+    color: #fff; font-size: clamp(14px, 1.7vw, 22px); font-weight: 800;
+    padding: 14px 28px; border-radius: 999px;
+    box-shadow: 0 0 30px rgba(255, 79, 163, .8), 0 8px 20px rgba(0,0,0,.45);
+    animation: pulseGlow 1.6s ease-in-out infinite;
+    text-align: center; line-height: 1.4;
+  }
+  .unlock-btn small { display: block; font-size: .62em; font-weight: 500; opacity: .9; margin-top: 2px; }
+  @keyframes pulseGlow {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 22px rgba(255,79,163,.65); }
+    50% { transform: scale(1.05); box-shadow: 0 0 42px rgba(255,79,163,1); }
+  }
+  .hidden { display: none !important; }
+
+  /* Bottom HUD */
+  .hud {
+    width: 100%; max-width: 1280px;
+    background: rgba(19, 11, 34, .88); border: 1px solid rgba(168, 85, 247, .38);
+    border-radius: 14px; padding: 10px 14px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 26px rgba(0,0,0,.4);
+  }
+  .hud-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .info { min-width: 220px; flex: 1; }
+  .title-line { font-size: 15px; font-weight: 800; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+  .move-line { font-size: 13px; color: #e9dcff; margin-top: 3px; }
+  .progress {
+    height: 5px; background: rgba(255,255,255,.12); border-radius: 99px; margin-top: 7px; overflow: hidden; max-width: 420px;
+  }
+  .progress > div {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--pink), var(--gold), var(--cyan));
+    transition: width .2s linear;
+  }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  button.btn, a.btn {
+    font-family: inherit; font-size: 13px; font-weight: 700; text-decoration: none;
+    color: #fff; background: rgba(60, 34, 98, .85);
+    border: 1px solid rgba(168, 85, 247, .5); border-radius: 9px;
+    padding: 8px 13px; cursor: pointer; transition: all .15s;
+  }
+  button.btn:hover, a.btn:hover { filter: brightness(1.2); transform: translateY(-1px); }
+  button.btn.active {
+    background: linear-gradient(135deg, #ff4fa3, #9333ea); border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(255,79,163,.5);
+  }
+  button.btn.gold { background: rgba(255, 200, 87, .15); border-color: rgba(255,200,87,.6); color: var(--gold); }
+
+  /* Modal */
+  #modalMask {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(5, 2, 12, .78); backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal {
+    width: min(560px, 96vw); max-height: 90vh; overflow-y: auto;
+    background: linear-gradient(160deg, #21123b, #12091f);
+    border: 2px solid rgba(255, 200, 87, .6); border-radius: 18px;
+    padding: 24px; box-shadow: 0 0 50px rgba(255, 200, 87, .2);
+    position: relative;
+  }
+  .modal h2 { font-size: 20px; color: var(--gold); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .modal-close {
+    position: absolute; right: 16px; top: 14px; background: none; border: none; color: #cbb8ff;
+    font-size: 24px; cursor: pointer;
+  }
+  .verify-box {
+    border-radius: 12px; padding: 14px; margin-bottom: 14px; font-size: 14px; line-height: 1.6;
+  }
+  .verify-box.ok { background: rgba(34, 197, 94, .14); border: 1px solid rgba(34, 197, 94, .55); color: #86efac; }
+  .verify-box.warn { background: rgba(234, 179, 8, .14); border: 1px solid rgba(234, 179, 8, .55); color: #fde047; }
+  .verify-box.bad { background: rgba(239, 68, 68, .16); border: 1px solid rgba(239, 68, 68, .6); color: #fca5a5; }
+  .kv { font-size: 13px; line-height: 1.85; color: #ded3f7; word-break: break-all; }
+  .kv b { color: var(--cyan); }
+  .kv a { color: #ff9ad5; text-decoration: underline; }
+  .note { margin-top: 12px; font-size: 12px; color: #b3a3d1; line-height: 1.7; }
+  .toast {
+    position: fixed; left: 50%; bottom: 135px; transform: translateX(-50%);
+    background: rgba(30, 14, 52, .95); border: 1px solid var(--cyan); color: #dffff9;
+    padding: 10px 20px; border-radius: 999px; font-size: 13px; z-index: 200;
+    box-shadow: 0 0 20px rgba(62,243,214,.35); transition: opacity .3s;
+  }
+  @media (max-width: 720px) {
+    .stage-wrap { width: 98vw; }
+    .board-screen { display: none; }
+    .hud { padding: 8px 10px; }
+    button.btn, a.btn { font-size: 11px; padding: 6px 9px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<div class="layout">
+  <div class="topbar">
+    <div class="seal-trigger" id="openModal" title="点击查看官方防伪验证信息">
+      <div class="seal-coin"><span>6666</span></div>
+      <div class="seal-text">官方防伪标 · 点击验真<small>Official Anti-Counterfeit Seal</small></div>
+    </div>
+    <div class="from-pill" id="fromPill">
+      <span class="dot-live"></span>
+      <span id="fromText">爵士雷哥 6666 专线 · LIVE</span>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <div class="spotlights">
+        <div class="beam b1"></div>
+        <div class="beam b2"></div>
+        <div class="beam b3"></div>
+      </div>
+      <div class="neon-6666">6666<small>LEIGE HOTLINE</small></div>
+
+      <div class="board-screen">
+        <div>
+          <div class="board-title" id="boardTitle">JAZZ LEIGE</div>
+          <div class="board-sub" id="boardSub">中文版 · 深空现场</div>
+        </div>
+        <canvas id="viz"></canvas>
+      </div>
+
+      <div class="dancer-glow" id="dancerGlow"></div>
+      <img id="dancer" src="dance/01.png" alt="爵士雷哥跳舞中">
+
+      <div id="unlockOverlay">
+        <div class="unlock-btn" id="unlockBtn">
+          🔊 点击开启原声 · 和雷哥一起摇摆
+          <small>浏览器防自动播放政策：点一下即可听音乐（舞蹈已自动开始）</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="hud-row">
+      <div class="info">
+        <div class="title-line">
+          <span id="trackTitle">爵士雷哥 · 中文版（12月30日）</span>
+          <span style="color:#cbb8ff;font-weight:500;font-size:12px;" id="playStateTag">LIVE</span>
+        </div>
+        <div class="move-line" id="moveLine">01/12 扭胯起势甩手 · 8.7 FPS</div>
+        <div class="progress"><div id="barFill"></div></div>
+      </div>
+      <div class="btns">
+        <button class="btn" id="btnZh">中文版</button>
+        <button class="btn" id="btnEn">英文版</button>
+        <button class="btn" id="btnPause">暂停音乐</button>
+        <button class="btn gold" id="btnCopy">复制分享链接</button>
+        <a class="btn" href="https://github.com/liukaiyi12/leige-jazz-show" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modalMask" class="hidden">
+  <div class="modal">
+    <button class="modal-close" id="closeModal">×</button>
+    <h2>🛡 官方防伪标 · 链接验真</h2>
+    <div class="verify-box ok" id="verifyBox">正在检测当前访问域名…</div>
+    <div class="kv">
+      <div>官方唯一线上舞台：<b id="officialSiteText">https://liukaiyi12.github.io/leige-jazz-show/</b></div>
+      <div>官方 GitHub 仓库：<b><a href="https://github.com/liukaiyi12/leige-jazz-show" target="_blank" rel="noopener">github.com/liukaiyi12/leige-jazz-show</a></b></div>
+      <div>配套游戏 MOD：<b>leige_jazz_local</b>（本地版）/ <b>leige_jazz_share</b>（分享版）</div>
+      <div>游戏内官方召唤方式：在自家当铺内拨打电话 <b>6666</b>，选择中文或英文版。</div>
+      <div>当前页面地址：<b id="curUrlText"></b></div>
+      <div>分享来源标注：<b id="fromParamText"></b></div>
+    </div>
+    <div class="note">
+      提示：链接中的 <code>from</code> 参数仅用于显示“谁分享了这个链接”，方便朋友之间署名；判断是否为官方正品请以上方的<b>官方域名</b>与<b>GitHub 仓库</b>是否一致为准。本页素材来自《爵士魅力舞者 J 系列美术包》与游戏当铺场景，与游戏内雷哥表演使用同一套 12 帧动作与曲目。
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<audio id="audio" preload="auto" src="audio/leige_zh.mp3" loop></audio>
+
+<script>
+(function () {
+  const OFFICIAL_HOST = 'liukaiyi12.github.io';
+  const OFFICIAL_PATH = '/leige-jazz-show';
+  const MOVES = [
+    '扭胯起势甩手', '爵士转肩律动', '健美正展双肱二头肌', '侧身波浪展臂',
+    '爵士扶帽礼', '飞吻放电', '迪斯科指天', '爵士深蹲弹动',
+    '爵士高抬腿', '波浪抚摸腹肌', '转身回眸背展', '魅力全开谢幕'
+  ];
+  const FRAME_SEC = 0.115; // 与游戏 MOD 完全一致的 115ms/帧
+  const params = new URLSearchParams(location.search);
+  let lang = params.get('lang') === 'en' ? 'en' : 'zh';
+  const fromName = (params.get('from') || '').trim().slice(0, 24);
+  const srcFromMod = params.get('src') === 'mod';
+
+  const audio = document.getElementById('audio');
+  audio.src = lang === 'en' ? 'audio/leige_en.mp3' : 'audio/leige_zh.mp3';
+  audio.loop = true;
+
+  const dancerImg = document.getElementById('dancer');
+  const dancerGlow = document.getElementById('dancerGlow');
+  const frameSrcs = [];
+  const frameImgs = [];
+  for (let i = 1; i <= 12; i++) {
+    const s = 'dance/' + String(i).padStart(2, '0') + '.png';
+    frameSrcs.push(s);
+    const im = new Image();
+    im.src = s;
+    frameImgs.push(im);
+  }
+
+  // UI refs
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const btnPause = document.getElementById('btnPause');
+  const trackTitle = document.getElementById('trackTitle');
+  const boardSub = document.getElementById('boardSub');
+  const moveLine = document.getElementById('moveLine');
+  const playStateTag = document.getElementById('playStateTag');
+  const barFill = document.getElementById('barFill');
+  const unlockOverlay = document.getElementById('unlockOverlay');
+
+  function refreshLabels() {
+    btnZh.classList.toggle('active', lang === 'zh');
+    btnEn.classList.toggle('active', lang === 'en');
+    trackTitle.textContent = lang === 'en' ? '爵士雷哥 · 英文版（超级gay英文版）' : '爵士雷哥 · 中文版（12月30日）';
+    boardSub.textContent = (lang === 'en' ? '英文版' : '中文版') + ' · 深空现场';
+  }
+
+  if (fromName) {
+    document.getElementById('fromText').textContent = '来自「' + fromName + '」的当铺邀请 · 雷哥专场';
+  } else if (srcFromMod) {
+    document.getElementById('fromText').textContent = '来自游戏内 6666 专线的分享';
+  }
+
+  // Audio playback & unlock handling
+  let unlocked = false;
+  let analyser = null, audioCtx = null, dataArray = null;
+
+  function setupAnalyser() {
+    if (analyser) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      const src = audioCtx.createMediaElementSource(audio);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      src.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      dataArray = new Uint8Array(analyser.frequencyBinCount);
+    } catch (e) { /* keep synthetic visualizer */ }
+  }
+
+  function tryPlay() {
+    const p = audio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(function () {
+        unlocked = true;
+        unlockOverlay.classList.add('hidden');
+        setupAnalyser();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        btnPause.textContent = '暂停音乐';
+      }).catch(function () {
+        unlockOverlay.classList.remove('hidden');
+      });
+    }
+  }
+
+  function unlockByGesture() {
+    unlocked = true;
+    unlockOverlay.classList.add('hidden');
+    setupAnalyser();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    audio.play().then(function () { btnPause.textContent = '暂停音乐'; }).catch(function () {});
+  }
+  unlockOverlay.addEventListener('click', unlockByGesture);
+  document.getElementById('unlockBtn').addEventListener('click', function (e) { e.stopPropagation(); unlockByGesture(); });
+  document.getElementById('stage').addEventListener('click', function () {
+    if (!unlocked || audio.paused) unlockByGesture();
+  });
+
+  function switchLang(nextLang) {
+    if (lang === nextLang) return;
+    lang = nextLang;
+    const pos = audio.currentTime;
+    const wasPlaying = !audio.paused;
+    audio.src = lang === 'en' ? 'audio/leige_en.mp3' : 'audio/leige_zh.mp3';
+    audio.currentTime = 0;
+    audio.play().then(function () {
+      btnPause.textContent = '暂停音乐';
+      unlockOverlay.classList.add('hidden');
+      unlocked = true;
+      setupAnalyser();
+    }).catch(function () {});
+    refreshLabels();
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('lang', lang);
+      history.replaceState(null, '', u.toString());
+    } catch (e) {}
+  }
+  btnZh.addEventListener('click', function () { switchLang('zh'); });
+  btnEn.addEventListener('click', function () { switchLang('en'); });
+
+  btnPause.addEventListener('click', function () {
+    if (audio.paused) {
+      audio.play().then(function () { btnPause.textContent = '暂停音乐'; }).catch(function () {});
+    } else {
+      audio.pause();
+      btnPause.textContent = '继续音乐';
+    }
+  });
+
+  // Share link copy (always canonical official domain + chosen lang + same sharer)
+  document.getElementById('btnCopy').addEventListener('click', function () {
+    const u = 'https://' + OFFICIAL_HOST + OFFICIAL_PATH + '/?lang=' + lang + (fromName ? '&from=' + encodeURIComponent(fromName) : '');
+    const done = function () { toast('官方防伪分享链接已复制：' + u); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(u).then(done).catch(function () { fallbackCopy(u, done); });
+    } else fallbackCopy(u, done);
+  });
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); cb(); } catch (e) { toast(text); }
+    document.body.removeChild(ta);
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    t.style.opacity = '1';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.style.opacity = '0'; }, 3600);
+  }
+
+  // Authenticity seal modal
+  const modalMask = document.getElementById('modalMask');
+  document.getElementById('openModal').addEventListener('click', function () { modalMask.classList.remove('hidden'); });
+  document.getElementById('closeModal').addEventListener('click', function () { modalMask.classList.add('hidden'); });
+  modalMask.addEventListener('click', function (e) { if (e.target === modalMask) modalMask.classList.add('hidden'); });
+
+  (function initVerify() {
+    const box = document.getElementById('verifyBox');
+    const hostOk = location.hostname === OFFICIAL_HOST && location.pathname.indexOf(OFFICIAL_PATH) === 0;
+    const isLocal = location.protocol === 'file:' || location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    if (hostOk) {
+      box.className = 'verify-box ok';
+      box.textContent = '✔ 验证通过：当前页面托管于官方 GitHub Pages 域名（' + location.hostname + '），为官方正品防伪舞台。';
+    } else if (isLocal) {
+      box.className = 'verify-box warn';
+      box.textContent = '● 本地预览模式：正在从本地文件打开，正式线上防伪域名为 ' + OFFICIAL_HOST + '。';
+    } else {
+      box.className = 'verify-box bad';
+      box.textContent = '⚠ 注意：当前域名（' + location.hostname + '）不是官方 GitHub Pages 域名，可能为转载或镜像。请认准官方仓库 ' + 'github.com/liukaiyi12/leige-jazz-show';
+    }
+    document.getElementById('curUrlText').textContent = location.href;
+    document.getElementById('fromParamText').textContent = fromName ? fromName : '（无署名，直接访问链接）';
+  })();
+
+  // Starfield canvas
+  const starCanvas = document.getElementById('stars');
+  const sctx = starCanvas.getContext('2d');
+  const stars = [];
+  function resizeStars() {
+    starCanvas.width = window.innerWidth;
+    starCanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeStars);
+  resizeStars();
+  for (let i = 0; i < 180; i++) {
+    stars.push({ x: Math.random() * starCanvas.width, y: Math.random() * starCanvas.height, r: Math.random() * 1.6 + 0.3, s: Math.random() * 0.35 + 0.05, ph: Math.random() * 6.28 });
+  }
+
+  // Equalizer visualizer on the shop blackboard
+  const viz = document.getElementById('viz');
+  const vctx = viz.getContext('2d');
+  const BARS = 18;
+
+  // Animation loop: frame index synced to music time when playing, just like MOD
+  let lastFrame = -1;
+  function tick(nowMs) {
+    const sec = (audio && !audio.paused && audio.currentTime > 0) ? audio.currentTime : (nowMs / 1000);
+    const idx = Math.floor(sec / FRAME_SEC) % 12;
+    if (idx !== lastFrame) {
+      lastFrame = idx;
+      dancerImg.src = frameSrcs[idx];
+      moveLine.textContent = (String(idx + 1).padStart(2, '0')) + '/12 ' + MOVES[idx] + ' · 8.7 FPS';
+      const pulse = (idx % 3 === 0) ? 1.06 : 1.0;
+      dancerImg.style.transform = 'translateX(-50%) scale(' + pulse + ')';
+      dancerGlow.style.opacity = (idx % 2 === 0) ? '1' : '0.65';
+    }
+
+    const dur = audio.duration && isFinite(audio.duration) ? audio.duration : 180;
+    barFill.style.width = Math.min(100, (audio.currentTime / dur) * 100).toFixed(2) + '%';
+    if (audio.paused && unlocked) {
+      playStateTag.textContent = 'PAUSED';
+      playStateTag.style.color = '#ff9a9a';
+    } else {
+      playStateTag.textContent = unlocked && !audio.paused ? 'LIVE' : 'SILENT DANCE';
+      playStateTag.style.color = '#9ff7ea';
+    }
+
+    // Stars
+    sctx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+    for (const st of stars) {
+      st.y += st.s;
+      if (st.y > starCanvas.height) st.y = 0;
+      const tw = 0.45 + 0.55 * Math.abs(Math.sin(nowMs / 1000 + st.ph));
+      sctx.fillStyle = 'rgba(225, 214, 255, ' + tw.toFixed(2) + ')';
+      sctx.beginPath();
+      sctx.arc(st.x % starCanvas.width, st.y, st.r, 0, Math.PI * 2);
+      sctx.fill();
+    }
+
+    // Visualizer bars
+    const w = viz.clientWidth || 200, h = viz.clientHeight || 120;
+    if (viz.width !== w) { viz.width = w; viz.height = h; }
+    vctx.clearRect(0, 0, w, h);
+    if (analyser && !audio.paused) analyser.getByteFrequencyData(dataArray);
+    const bw = w / BARS;
+    for (let i = 0; i < BARS; i++) {
+      let level;
+      if (analyser && !audio.paused) {
+        level = (dataArray[i * 2] || 0) / 255;
+      } else {
+        level = 0.25 + 0.2 * Math.sin(nowMs / 210 + i * 0.55) + 0.15 * Math.sin(nowMs / 97 + i * 1.3);
+        if (level < 0.08) level = 0.08;
+      }
+      const bh = Math.max(4, level * h * 0.92);
+      const hue = 315 - (i / BARS) * 150;
+      vctx.fillStyle = 'hsl(' + hue + ', 95%, 65%)';
+      vctx.shadowColor = 'hsl(' + hue + ', 95%, 65%)';
+      vctx.shadowBlur = 8;
+      vctx.fillRect(i * bw + 1.5, h - bh, bw - 3, bh);
+    }
+    vctx.shadowBlur = 0;
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  refreshLabels();
+
+  // Autoplay attempt right on load
+  tryPlay();
+})();
+</script>
+</body>
+</html>
